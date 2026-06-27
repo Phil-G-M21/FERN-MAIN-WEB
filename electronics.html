@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electronics and Projects, FERN Skill Hub</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+.comp-block{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:24px;
+  margin-bottom:20px;
+  display:flex;
+  gap:24px;
+  align-items:flex-start;
+}
+.comp-block .comp-img{
+  width:130px;
+  flex-shrink:0;
+  text-align:center;
+}
+.comp-block .comp-img img{
+  width:130px;
+  height:100px;
+  object-fit:contain;
+  background:#f4f1e8;
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+  padding:8px;
+  display:block;
+  margin-bottom:6px;
+}
+.comp-block .comp-img span{
+  font-size:11px;
+  color:var(--muted);
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+}
+.comp-block .comp-text h3{
+  font-size:16px;
+  font-weight:700;
+  color:var(--navy);
+  margin-bottom:8px;
+}
+.comp-block .comp-text p{
+  font-size:13px;
+  color:#444;
+  line-height:1.75;
+  margin-bottom:8px;
+}
+.comp-block .comp-text p:last-child{margin-bottom:0}
+.code-block{
+  background:#0f2744;
+  border-radius:var(--radius);
+  padding:16px 18px;
+  margin:14px 0;
+  overflow-x:auto;
+}
+.code-block pre{
+  font-family:'Courier New',monospace;
+  font-size:12px;
+  color:#abb2bf;
+  line-height:1.7;
+  margin:0;
+  white-space:pre;
+}
+.code-block .cm{color:#5c6370;font-style:italic}
+.code-block .kw{color:#c678dd}
+.code-block .fn{color:#61afef}
+.code-block .nm{color:#d19a66}
+.code-block .st{color:#98c379}
+.project-divider{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:48px 0 32px;
+}
+.project-divider h2{
+  font-family:'DM Serif Display',serif;
+  font-size:26px;
+  font-weight:400;
+  color:var(--navy);
+  white-space:nowrap;
+}
+.project-divider::after{
+  content:'';flex:1;height:1px;background:var(--border);
+}
+.project-intro{
+  background:var(--sand);
+  border:1px solid #e0ddd0;
+  border-radius:var(--radius);
+  padding:20px 22px;
+  margin-bottom:28px;
+}
+.project-intro p{
+  font-size:14px;
+  color:#333;
+  line-height:1.8;
+  margin-bottom:10px;
+}
+.project-intro p:last-child{margin-bottom:0}
+.code-section{
+  margin:32px 0;
+}
+.code-section h3{
+  font-size:17px;
+  font-weight:700;
+  color:var(--navy);
+  margin-bottom:10px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.code-section p{
+  font-size:13px;
+  color:#444;
+  line-height:1.75;
+  margin-bottom:10px;
+}
+@media(max-width:600px){
+  .comp-block{flex-direction:column}
+  .comp-block .comp-img{width:100%}
+  .comp-block .comp-img img{width:100%;height:auto}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><div class="dot"></div> FERN Skill Acquisition Hub</div>
+  <div class="nav-links">
+    <a href="networking.html">Networking</a>
+    <a href="electronics.html" class="active">Electronics</a>
+  </div>
+  <a class="nav-dl" href="Electronics_Notes.pptx" download><i class="fa-solid fa-download"></i> Download Slides</a>
+</nav>
+
+<div class="page-header" style="background:linear-gradient(135deg,#0f2a1a,#1a6e3c)">
+  <div class="crumb"><a href="index.html">Home</a> &rsaquo; Electronics &amp; Projects</div>
+  <h1>Electronics &amp; Projects</h1>
+  <p>Two hands-on projects built during this bootcamp. We explain what each component is, how it works, and how the code brings everything together. No electronics background required.</p>
+  <div class="tags">
+    <span class="tag">Arduino Uno</span>
+    <span class="tag">ESP32</span>
+    <span class="tag">Sensors</span>
+    <span class="tag">Code Logic</span>
+    <span class="tag">Wokwi Simulations</span>
+  </div>
+</div>
+
+<div class="dl-strip">
+  <div class="dl-strip-info">
+    <h3>Electronics &amp; Projects, Slide Deck</h3>
+    <p>Both projects with components, code logic and illustrations, 2026</p>
+  </div>
+  <a class="dl-strip-btn" href="Electronics_Notes.pptx" download><i class="fa-solid fa-download"></i> Download Slides</a>
+</div>
+
+<div class="content">
+
+<!-- ═══════════════════════════════════════════════
+     PROJECT 1, SMART DUSTBIN
+═══════════════════════════════════════════════ -->
+
+<div class="project-divider" id="project1">
+  <h2>Project 01 &nbsp; Smart Dustbin</h2>
+  <a class="link-btn navy" href="https://wokwi.com/projects/467774215467147265" target="_blank" style="white-space:nowrap"><i class="fa-solid fa-flask"></i> Open Simulation</a>
+</div>
+
+<div class="project-intro">
+  <p>Walk into most hospitals, labs, clinics or offices and you find the same problem. The bin has been overflowing for hours and nobody noticed because there was no signal telling anyone it was full. The Smart Dustbin solves that with a simple chain: a sensor watches the trash level, another watches for people approaching, and when things need attention the device speaks up on its own.</p>
+  <p>The lid opens the moment you walk up so you never have to touch it, which matters in a medical lab. The screen shows you exactly how full it is at all times. When it hits 100 percent the buzzer beeps for ten seconds, the LED turns on and stays on, and every ten minutes the buzzer reminds you again until someone empties it. Between those reminder beeps the LED and the screen keep showing TRASH FULL so you always know the problem is still there.</p>
+</div>
+
+<!-- COMPONENTS -->
+<div class="section-num" style="margin-bottom:16px">Components</div>
+
+<div class="comp-block">
+  <div class="comp-img">
+    <img src="arduino_uno.png" alt="Arduino Uno">
+    <span>Arduino Uno</span>
+  </div>
+  <div class="comp-text">
+    <h3>Arduino Uno</h3>
+    <p>The Arduino Uno is a microcontroller board, which means it is a small programmable computer designed to do one specific job and do it continuously. At its centre is a chip called the ATmega328P running at 16 megahertz. It has 14 pins you can use as digital inputs or outputs, 6 analogue input pins for reading sensors, and an I2C interface for connecting displays.</p>
+    <p>In this project the Arduino is the brain of the entire dustbin. It reads both distance sensors, calculates the fill percentage, decides when the lid should open or close, drives the LCD screen, and controls both the buzzer and the LED. Every decision the dustbin makes passes through the Arduino.</p>
+    <p>You program it by writing code in the Arduino IDE on your laptop, plugging it in over USB, and clicking Upload. Once uploaded the program runs automatically every time the board is powered on, no laptop required.</p>
+  </div>
+</div>
+
+<div class="comp-block">
+  <div class="comp-img">
+    <img src="hcsr04.png" alt="HC-SR04">
+    <span>HC-SR04</span>
+  </div>
+  <div class="comp-text">
+    <h3>HC-SR04 Ultrasonic Sensor</h3>
+    <p>The HC-SR04 measures distance using sound. It has two circular components on its face: one sends out a very short burst of ultrasound, which is sound at a frequency too high for human ears to detect, and the other listens for the echo as that sound bounces back from whatever is in front of it.</p>
+    <p>The sensor measures how long the round trip takes. Sound travels at roughly 340 metres per second, so if the echo comes back after 0.6 milliseconds, the object is about 10 centimetres away. The Arduino does this calculation automatically with the formula: distance equals duration multiplied by 0.034 divided by 2.</p>
+    <p>This project uses two of them. The first one sits on the outside of the lid pointing outward. When a person gets within 15 centimetres it tells the Arduino to open the lid. The second one is mounted inside the bin at the top pointing downward. As rubbish accumulates and the distance from sensor to trash surface shrinks, the Arduino calculates this as an increasing fill percentage. When that distance drops to 5 centimetres the bin is considered full.</p>
+  </div>
+</div>
+
+<div class="comp-block">
+  <div class="comp-img">
+    <img src="sg90_servo.png" alt="SG90 Servo">
+    <span>SG90 Servo</span>
+  </div>
+  <div class="comp-text">
+    <h3>SG90 Servo Motor</h3>
+    <p>A servo motor is different from an ordinary motor. An ordinary motor just spins continuously in one direction. A servo rotates to a precise angle and holds that position. The SG90 is a small, lightweight servo that can rotate anywhere between 0 and 180 degrees depending on the signal it receives from the Arduino.</p>
+    <p>Inside the servo is a small DC motor, a set of plastic gears that reduce the speed and increase the torque, and a position sensor called a potentiometer that tells the servo where it is so it can stop exactly at the target angle.</p>
+    <p>In this dustbin the servo arm is connected by a rod to the bin lid. When the outside sensor detects someone, the Arduino sends a signal to rotate the servo to 180 degrees, which pushes the rod and lifts the lid fully open. When the person moves away and the 3-second timer runs out, the Arduino rotates it back to 0 degrees, which pulls the rod and brings the lid down closed. The full 180-degree sweep is important because it gives the rod the maximum travel it needs to actually lift the lid all the way.</p>
+  </div>
+</div>
+
+<div class="comp-block">
+  <div class="comp-img">
+    <img src="lcd_i2c.png" alt="I2C LCD">
+    <span>I2C LCD 16x2</span>
+  </div>
+  <div class="comp-text">
+    <h3>I2C LCD 16x2 Display</h3>
+    <p>The LCD is a liquid crystal display with two rows of 16 characters each, giving you 32 characters of information at a time. Without I2C an LCD like this would need 6 to 8 wires connecting it to the Arduino, which uses up most of the available pins. The I2C interface on the back of this module reduces that to just two wires: SDA for data and SCL for the clock signal that keeps both devices in sync.</p>
+    <p>In normal operation the top row shows the fill percentage, something like "Trash: 67%" and the bottom row shows whether the lid is open or closed. The percentage updates every 100 milliseconds as the inside sensor keeps reading. When the bin reaches full both rows clear and the display switches to "TRASH FULL! / Please Empty!" and stays there until someone empties the bin and the inside sensor reads a clear distance again.</p>
+  </div>
+</div>
+
+<div class="comp-block">
+  <div class="comp-img">
+    <img src="buzzer.png" alt="Buzzer">
+    <span>Active Buzzer</span>
+  </div>
+  <div class="comp-text">
+    <h3>Active Buzzer</h3>
+    <p>An active buzzer contains its own internal oscillator circuit, which means all you need to do is supply power and it makes a sound on its own. You do not need to generate a specific frequency signal from the Arduino as you would with a passive buzzer. You connect one pin to a digital output, set it HIGH and the buzzer beeps, set it LOW and it stops. Simple.</p>
+    <p>When the bin hits full the Arduino starts a 10-second beeping sequence: 200 milliseconds on, 300 milliseconds off, repeating until 10 seconds have passed. Then it goes silent. After 10 minutes it runs the same 10-second sequence again as a reminder. This continues until the bin is emptied. The code uses millis() to track time rather than delay(), which means the rest of the program, including the screen updates and sensor readings, keeps running normally throughout.</p>
+  </div>
+</div>
+
+<div class="comp-block">
+  <div class="comp-img">
+    <img src="led.png" alt="LED">
+    <span>LED (Red)</span>
+  </div>
+  <div class="comp-text">
+    <h3>LED</h3>
+    <p>LED stands for Light Emitting Diode. A diode is a component that only allows electricity to flow in one direction. When current flows through an LED it emits light. They are extremely energy efficient, last a very long time, and turn on and off almost instantly.</p>
+    <p>In this project the LED turns on the moment the bin is full and stays on continuously until the bin is emptied, even in the silent gaps between buzzer reminder beeps. This gives you a persistent visual signal you can see from across the room at any time of day without waiting for the next beep. The LED is connected through jumper wires directly to a digital pin on the Arduino.</p>
+  </div>
+</div>
+
+<!-- CODE LOGIC -->
+<div class="code-section">
+  <h3>How the Code Works</h3>
+  <p>The sketch has two main functions. The setup() function runs once when the Arduino powers on: it initialises the LCD, attaches the servo and sets it to closed, and sets the LED and buzzer pins as outputs. After that the loop() function runs continuously, thousands of times per second, checking sensors and updating outputs.</p>
+  <p>Every 100 milliseconds the code reads both ultrasonic sensors. For each sensor it sends a 10-microsecond pulse on the TRIG pin, then times how long the ECHO pin stays HIGH. That duration is converted to centimetres with the formula distance = duration x 0.034 / 2.</p>
+
+  <div class="code-block"><pre><span class="kw">long</span> <span class="fn">getDistance</span>(<span class="kw">int</span> trig, <span class="kw">int</span> echo) {
+  <span class="fn">digitalWrite</span>(trig, LOW);
+  <span class="fn">delayMicroseconds</span>(<span class="nm">2</span>);
+  <span class="fn">digitalWrite</span>(trig, HIGH);
+  <span class="fn">delayMicroseconds</span>(<span class="nm">10</span>);
+  <span class="fn">digitalWrite</span>(trig, LOW);
+  <span class="kw">long</span> duration = <span class="fn">pulseIn</span>(echo, HIGH, <span class="nm">25000</span>);
+  <span class="kw">return</span> duration * <span class="nm">0.034</span> / <span class="nm">2</span>; <span class="cm">// result in centimetres</span>
+}</pre></div>
+
+  <p>The fill percentage is calculated based on the usable range of the bin, which is from the empty floor distance down to 5 centimetres. This mapping means the display reads exactly 100% at the same moment the full threshold triggers, not 83% as it would if you divided by the full bin height.</p>
+
+  <div class="code-block"><pre><span class="kw">int</span> <span class="fn">getFill</span>(<span class="kw">long</span> dist) {
+  <span class="kw">if</span> (dist &lt;= FULL_THRESHOLD)  <span class="kw">return</span> <span class="nm">100</span>;
+  <span class="kw">if</span> (dist &gt;= BIN_HEIGHT)      <span class="kw">return</span> <span class="nm">0</span>;
+  <span class="kw">float</span> usable = BIN_HEIGHT - FULL_THRESHOLD;
+  <span class="kw">return</span> (<span class="kw">int</span>)(((BIN_HEIGHT - dist) / usable) * <span class="nm">100.0</span>);
+}</pre></div>
+
+  <p>For timing the buzzer the code does not use delay(). Instead it records the time using millis(), which returns the number of milliseconds since the board started. It checks whether enough time has passed, acts if so, and moves on. This is called non-blocking code and it is what allows the screen to keep updating, the sensors to keep reading, and the lid to keep responding while the buzzer timing is happening in the background.</p>
+
+  <div class="code-block"><pre><span class="cm">// 10-second beep, then 10-minute wait, then repeat</span>
+<span class="kw">if</span> (buzzerActive) {
+  <span class="kw">long</span> elapsed = <span class="fn">millis</span>() - buzzerStartTime;
+  <span class="kw">if</span> (elapsed &lt; <span class="nm">10000</span>) {
+    <span class="cm">// beep pattern: 200ms on, 300ms off</span>
+    <span class="fn">digitalWrite</span>(BUZZER, (elapsed % <span class="nm">500</span>) &lt; <span class="nm">200</span> ? HIGH : LOW);
+  } <span class="kw">else</span> {
+    <span class="fn">digitalWrite</span>(BUZZER, LOW);
+    waitingReminder = <span class="kw">true</span>;
+    reminderStartTime = <span class="fn">millis</span>();
+  }
+}</pre></div>
+
+  <div class="hl">Setting up: before uploading, measure the inside of your bin from the sensor at the top down to the floor when empty. Set BIN_HEIGHT_CM to that number. If you do not do this the fill percentage will not be accurate for your specific bin.</div>
+</div>
+
+<hr class="rule">
+
+<!-- ═══════════════════════════════════════════════
+     PROJECT 2, CLIMAS
+═══════════════════════════════════════════════ -->
+
+<div class="project-divider" id="project2">
+  <h2>Project 02 &nbsp; CLIMAS</h2>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="link-btn navy" href="https://wokwi.com/projects/467778107672010753" target="_blank"><i class="fa-solid fa-flask"></i> Open Simulation</a>
+    <a class="link-btn teal" href="https://phil-g-m21.github.io/climasv/index.html" target="_blank"><i class="fa-solid fa-globe"></i> CLIMAS Website</a>
+  </div>
+</div>
+
+<div class="project-intro">
+  <p>It started with a phone call at 3 a.m. A family member had left the gas knob cracked open overnight. Everyone was fine, barely. That morning, CLIMAS began.</p>
+  <p>LPG is everywhere here. Homes, office kitchens, school labs, dorm common rooms, chop bars. Millions of cylinders and almost none of them monitored by anything smarter than a nose. CLIMAS is a small device you plug in and forget about. It watches the temperature, the humidity, and the gas level in the air around it. When something goes wrong it reacts immediately with a flashing screen, a loud buzzer, and a red LED. The firmware keeps working even when WiFi drops because safety cannot depend on a network connection.</p>
+  <p>The device is free on preorder. A subscription covers the live online dashboard and the alerting infrastructure. Basic plan is 18 cedis a month and Pro is 28 cedis with full dashboard access, real-time readings, and alert history. Visit the CLIMAS site above to preorder.</p>
+</div>
+
+<!-- COMPONENTS -->
+<div class="section-num" style="margin-bottom:16px">Components</div>
+
+<div class="comp-block">
+  <div class="comp-img">
+    <img src="esp32.png" alt="ESP32">
+    <span>ESP32 DevKit</span>
+  </div>
+  <div class="comp-text">
+    <h3>ESP32 Dev Module</h3>
+    <p>The ESP32 is a microcontroller built by Espressif Systems. Unlike the Arduino Uno it has two processor cores running at 240 megahertz, built-in WiFi, and built-in Bluetooth. This means it can do several things at once without slowing down: reading sensors, connecting to the internet, updating the screen, and managing alerts all happen simultaneously.</p>
+    <p>One of the most useful features for CLIMAS is the NVS, which stands for Non-Volatile Storage. This is a small area of flash memory that remembers values even after the device is switched off. CLIMAS saves your WiFi name, password, and city there. The next time you power it on it reconnects automatically without needing to be set up again.</p>
+    <p>The first time you power CLIMAS on it creates its own WiFi hotspot called CLIMAS. You connect to this from your phone, open a browser, and a setup page appears where you pick your WiFi network from a dropdown, enter the password, and type your city. The ESP32 saves all of this and restarts connected to your home WiFi. This whole system is called a captive portal and it is the same technology used in the hacking demo in the networking session.</p>
+  </div>
+</div>
+
+<div class="comp-block">
+  <div class="comp-img">
+    <img src="mq9.png" alt="MQ9">
+    <span>MQ-9 Gas Sensor</span>
+  </div>
+  <div class="comp-text">
+    <h3>MQ-9 Gas Sensor</h3>
+    <p>The MQ-9 detects combustible and toxic gases in the air, specifically LPG cooking gas, carbon monoxide, and methane. Inside the sensor is a small ceramic heating element coated with a metal oxide material. In clean air the electrical resistance of this material is high. When gas molecules from LPG or CO contact the surface, the resistance drops and more current flows through. The sensor converts this into a varying output voltage that increases as gas concentration increases.</p>
+    <p>The sensor needs about 30 seconds to warm up after being powered on before its readings are reliable. During this warm-up period the resistance is still stabilising. CLIMAS accounts for this by reading the sensor value continuously but only triggering alerts once enough time has passed since boot.</p>
+    <p>The MQ-9 output voltage can reach up to 5 volts but the ESP32 ADC pins can only safely handle 3.3 volts. To prevent damage, two resistors of equal value are placed between the sensor output and ground. Reading from the middle point of these two resistors halves the voltage to a safe level for the ESP32. This is called a voltage divider.</p>
+    <p>The threshold in CLIMAS is set to 900 ADC units, which is calibrated for the specific sensor used. If you are in a normal clean-air environment and the Serial Monitor shows values consistently above 900, you need to raise the threshold slightly for your conditions.</p>
+  </div>
+</div>
+
+<div class="comp-block">
+  <div class="comp-img">
+    <img src="dht11.png" alt="DHT11">
+    <span>DHT11 Sensor</span>
+  </div>
+  <div class="comp-text">
+    <h3>DHT11 Temperature and Humidity Sensor</h3>
+    <p>The DHT11 measures two things at once: the temperature of the surrounding air in degrees Celsius, and the relative humidity as a percentage. Relative humidity tells you how much water vapour is in the air compared to the maximum it could hold at that temperature. 60 percent humidity means the air holds 60 percent of the water it could possibly contain.</p>
+    <p>What makes the DHT11 convenient is that it sends both readings digitally over a single data pin using its own communication protocol. The ESP32 sends a start signal and the sensor responds with a 40-bit sequence of data containing both values. The DHT library handles all of this automatically so in the code you simply call dht.readTemperature() and dht.readHumidity() and get the numbers back directly.</p>
+    <p>CLIMAS reads the DHT11 every 2 seconds and displays the results on Screen 1 of the OLED. These are the indoor readings, and you can compare them against the outdoor weather on Screen 2 to see how conditions differ inside your space.</p>
+  </div>
+</div>
+
+<div class="comp-block">
+  <div class="comp-img">
+    <img src="oled.png" alt="OLED">
+    <span>OLED 1.3" SH1106</span>
+  </div>
+  <div class="comp-text">
+    <h3>I2C OLED 1.3 inch Display (SH1106)</h3>
+    <p>OLED stands for Organic Light Emitting Diode. Unlike an LCD which needs a backlight behind it, each pixel in an OLED display generates its own light. This makes black truly black, since those pixels are simply off, and it makes the display very readable in varying light conditions. The screen is 128 pixels wide and 64 pixels tall, driven by the SH1106 controller chip.</p>
+    <p>The u8g2 library is what the code uses to draw on this display. It works by writing everything to an internal memory buffer first and then sending the entire frame to the screen in one go. This prevents flickering that would happen if you tried to update pixels one at a time while the screen is already showing something. The call u8g2.clearBuffer() resets the buffer, then drawStr() and drawBox() paint the content, and finally sendBuffer() pushes it to the physical screen.</p>
+    <p>CLIMAS rotates through three screens every 6 seconds. Screen 1 shows local temperature, humidity, and gas level with a SAFE or DANGER label. Screen 2 shows outdoor weather from the OpenWeather API including temperature, humidity, wind speed, and a weather description for your city. Screen 3 shows the gas level as a large number with a horizontal bar graph and the same SAFE or DANGER status. When gas is detected all three screens are replaced by an alert animation that cycles through 8 different font sizes, growing larger with each frame to create a pulsing effect.</p>
+  </div>
+</div>
+
+<div class="comp-block">
+  <div class="comp-img">
+    <img src="push_button.png" alt="Push Button">
+    <span>Push Button</span>
+  </div>
+  <div class="comp-text">
+    <h3>Push Button</h3>
+    <p>A push button is a simple switch. When you press it the circuit closes and current flows. When you release it the circuit opens again. The button in CLIMAS is connected to a digital input pin on the ESP32 set to INPUT_PULLUP mode, which means the pin reads HIGH when the button is not pressed and LOW when it is pressed.</p>
+    <p>Buttons have a physical problem called bouncing: when the contacts come together they vibrate rapidly for a few milliseconds, sending multiple HIGH and LOW signals in quick succession even though you only pressed it once. The code handles this with a debounce delay of 50 milliseconds. It ignores any signals that arrive within 50ms of the first one, so only the intentional press is registered.</p>
+    <p>A short press toggles the MQ-9 sensor on and off. This is the cooking mode: when you are frying something and steam is filling the kitchen you can press the button to pause gas monitoring temporarily so it does not trigger a false alarm. Press again and it comes back live. Holding the button for 3 full seconds triggers a factory reset: the ESP32 clears all saved settings and goes back to captive portal mode so you can reconfigure the WiFi.</p>
+  </div>
+</div>
+
+<div class="comp-block">
+  <div class="comp-img">
+    <img src="buzzer.png" alt="Buzzer">
+    <span>Active Buzzer</span>
+  </div>
+  <div class="comp-text">
+    <h3>Buzzer and LED</h3>
+    <p>The buzzer and the LED work together as the alarm system. When the gas reading crosses 900 ADC units both are activated at the same time. The buzzer alternates between on and off every 400 milliseconds, creating a fast urgent beep pattern. The LED turns on at the same time and stays lit. Both remain active for as long as the gas reading stays above the safe threshold.</p>
+    <p>The moment the gas level drops below 900 ADC units, both the buzzer and the LED turn off immediately. The screen returns to normal rotation. If gas was detected and the button is pressed to pause the MQ-9, the buzzer and LED also cut off right away.</p>
+  </div>
+</div>
+
+<!-- CODE LOGIC -->
+<div class="code-section">
+  <h3>How the CLIMAS Code Works</h3>
+
+  <p>The first and most important thing CLIMAS does on startup is check whether it has saved WiFi credentials. It reads from NVS storage using the Preferences library. If the SSID field is empty it means this is the first boot, so instead of trying to connect to WiFi it launches the captive portal.</p>
+
+  <div class="code-block"><pre><span class="fn">loadConfig</span>();  <span class="cm">// read saved settings from NVS flash</span>
+
+<span class="kw">if</span> (!<span class="fn">hasValidConfig</span>()) {
+  <span class="fn">startCaptivePortal</span>();  <span class="cm">// create CLIMAS hotspot, serve setup page</span>
+  <span class="kw">return</span>;
+}
+
+WiFi.<span class="fn">begin</span>(cfg.ssid, cfg.pass);  <span class="cm">// connect to saved WiFi</span></pre></div>
+
+  <p>Once connected, the main loop runs five tasks in parallel, all scheduled with millis() so none of them block each other. The DHT sensor is read every 2 seconds. The gas sensor is read every 200 milliseconds. The weather API is called every 60 seconds. The display updates every 400 milliseconds. The button is checked every single loop iteration so it never misses a press.</p>
+
+  <div class="code-block"><pre><span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">unsigned long</span> now = <span class="fn">millis</span>();
+
+  <span class="fn">handleButton</span>();  <span class="cm">// checked every loop, no delay</span>
+
+  <span class="kw">if</span> (now - tDHT  &gt;= <span class="nm">2000</span>)   { <span class="fn">taskDHT</span>();     tDHT  = now; }
+  <span class="kw">if</span> (now - tGas  &gt;= <span class="nm">200</span>)    { <span class="fn">taskGas</span>();     tGas  = now; }
+  <span class="kw">if</span> (now - tApi  &gt;= <span class="nm">60000</span>)  { <span class="fn">taskWeather</span>(); tApi  = now; }
+  <span class="kw">if</span> (now - tDisp &gt;= <span class="nm">400</span>)    { <span class="fn">taskDisplay</span>(); tDisp = now; }
+}</pre></div>
+
+  <p>The weather fetch uses the ESP32's built-in WiFi and HTTP libraries to make a request to the OpenWeather API. The response comes back as JSON, which is a text format for structured data. The ArduinoJson library parses this and lets the code pull out specific values like temperature and humidity by name.</p>
+
+  <div class="code-block"><pre>String url = <span class="st">"http://api.openweathermap.org/data/2.5/weather?q="</span>
+           + city + <span class="st">","</span> + country
+           + <span class="st">"&units=metric&appid="</span> + apiKey;
+
+http.<span class="fn">begin</span>(url);
+<span class="kw">int</span> code = http.<span class="fn">GET</span>();
+
+<span class="kw">if</span> (code == <span class="nm">200</span>) {
+  <span class="fn">deserializeJson</span>(doc, http.<span class="fn">getString</span>());
+  apiTemp = doc[<span class="st">"main"</span>][<span class="st">"temp"</span>];   <span class="cm">// e.g. 31.4</span>
+  apiHum  = doc[<span class="st">"main"</span>][<span class="st">"humidity"</span>]; <span class="cm">// e.g. 72</span>
+}</pre></div>
+
+  <p>The alert animation uses a clever trick with font sizes. An array holds 8 different fonts in order from small to large. Each time the animation timer fires it increments a frame counter and picks the next font from the array. The text "ALERT!!" is drawn centred on the screen in that font and sent to the display. As the counter cycles through the array the text appears to grow and then shrink back, creating a pulsing visual effect that is hard to miss even across a dark room.</p>
+
+  <div class="code-block"><pre><span class="kw">const uint8_t</span>* FONTS[<span class="nm">8</span>] = {
+  u8g2_font_6x12_tf,    u8g2_font_6x12_tf,
+  u8g2_font_courB18_tf, u8g2_font_fub25_tf,
+  u8g2_font_fub25_tf,   u8g2_font_fub30_tf,  <span class="cm">// largest</span>
+  u8g2_font_fub25_tf,   u8g2_font_courB18_tf,
+};
+
+u8g2.<span class="fn">setFont</span>(FONTS[alertFrame]);
+<span class="fn">centerText</span>(<span class="st">"ALERT!!"</span>, <span class="nm">38</span>);  <span class="cm">// draws centred on y=38</span>
+u8g2.<span class="fn">sendBuffer</span>();
+alertFrame = (alertFrame + <span class="nm">1</span>) % <span class="nm">8</span>;</pre></div>
+
+  <div class="hl">The most important thing to understand about CLIMAS code is that nothing uses delay(). Every timing is done with millis(). This is what allows the gas sensor, display, button, WiFi, and buzzer to all work at the same time without any one of them holding up the others.</div>
+</div>
+
+<div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:24px 20px;text-align:center;margin-top:8px">
+  <div style="font-size:14px;font-weight:600;color:var(--navy);margin-bottom:6px">Download the Electronics slide deck</div>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:18px">Both projects, components, and code logic explained, 2026</div>
+  <a class="dl-strip-btn" href="Electronics_Notes.pptx" download style="display:inline-flex"><i class="fa-solid fa-download"></i> Download Slides</a>
+</div>
+
+</div>
+
+<footer>
+  <div class="f-brand">FERN Skill Acquisition Hub</div>
+  <p>UCC Medilab Campus ,  June 2026</p>
+  <div class="f-links">
+    <a href="index.html">Home</a>
+    <a href="networking.html">Networking</a>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Networking and Cybersecurity, FERN Skill Hub</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><div class="dot"></div> FERN Skill Acquisition Hub</div>
+  <div class="nav-links">
+    <a href="networking.html" class="active">Networking</a>
+    <a href="electronics.html">Electronics</a>
+  </div>
+  <a class="nav-dl" href="CyberSec_Clean_Notes.pptx" download><i class="fa-solid fa-download"></i> Download Slides</a>
+</nav>
+
+<div class="page-header">
+  <div class="crumb"><a href="index.html">Home</a> &rsaquo; Networking &amp; Cybersecurity</div>
+  <h1>Networking &amp; Cybersecurity</h1>
+  <p>How computers connect, how WiFi works, how hackers exploit it, and how to protect yourself. Explained simply for medical laboratory students.</p>
+  <div class="tags">
+    <span class="tag">Networking</span>
+    <span class="tag">WiFi</span>
+    <span class="tag">Phishing</span>
+    <span class="tag">ESP32</span>
+    <span class="tag">Payloads</span>
+    <span class="tag">Cybersecurity</span>
+  </div>
+</div>
+
+<div class="dl-strip">
+  <div class="dl-strip-info">
+    <h3>Networking &amp; Cybersecurity, Slide Deck</h3>
+    <p>All topics on this page as a downloadable PowerPoint presentation</p>
+  </div>
+  <a class="dl-strip-btn" href="CyberSec_Clean_Notes.pptx" download><i class="fa-solid fa-download"></i> Download Slides</a>
+</div>
+
+<div class="content">
+
+<!-- 01 WHAT IS NETWORKING -->
+<div class="section" id="s1">
+  <div class="section-num">01. Networking</div>
+  <h2>What is Networking?</h2>
+  <p>Networking is the practice of connecting computers, phones, and other devices together so they can share information and communicate with each other. When two or more devices are connected and can exchange data, they form a network.</p>
+  <p>The internet is simply the largest network in the world, billions of devices connected across continents, all able to send and receive information from each other.</p>
+
+  <div class="sand-box">
+    <strong>Everyday examples of networking:</strong> your phone sending a WhatsApp message to a friend, a doctor accessing patient records from a hospital server, an ATM checking your balance with the bank, or a smart TV streaming a movie.
+  </div>
+
+  <p><strong>How computers are networked:</strong> devices are connected either physically with cables (Ethernet) or wirelessly (WiFi). Every device on a network gets a unique address, called an IP address, so data knows where to go. Data itself is broken into small chunks called packets, sent across the network, and reassembled at the destination.</p>
+
+  <p><strong>Key terms:</strong></p>
+  <ol class="pts">
+    <li><strong>IP Address</strong>, the unique number that identifies your device on a network, like a postal address. Example: 192.168.1.5 on your home network, or a public address visible to the internet.</li>
+    <li><strong>Packet</strong>, a small chunk of data. A video, a message, or a web page is broken into hundreds of packets, sent separately, then reassembled. If one packet is lost, only that piece is retransmitted.</li>
+    <li><strong>DNS (Domain Name System)</strong>, translates website names into IP addresses. When you type google.com, DNS looks up its IP address (142.250.190.46) and connects you there.</li>
+    <li><strong>MAC Address</strong>, a permanent hardware ID built into your WiFi or network card. Unique to your specific device. Routers use MAC addresses to keep track of which device is which.</li>
+    <li><strong>Bandwidth</strong>, how much data can travel through a connection per second, measured in Mbps. More bandwidth means faster downloads and smoother video calls.</li>
+  </ol>
+
+  <div class="hl">Uses of networking in healthcare: accessing electronic patient records, sending lab results between departments, hospital management systems, remote consultations, and medical device monitoring all depend on networks working correctly, and securely.</div>
+</div>
+
+<hr class="rule">
+
+<!-- 02 WHAT IS WIFI -->
+<div class="section" id="s2">
+  <div class="section-num">02. WiFi</div>
+  <h2>What is WiFi and How Does It Work?</h2>
+  <p>WiFi is a wireless networking technology that allows devices to connect to a network and the internet without physical cables. It uses radio waves, invisible signals in the air, to transmit data between your device and a router.</p>
+  <p>WiFi operates at two main frequencies: 2.4GHz which travels further and penetrates walls better but is slower, and 5GHz which is faster but shorter range. Modern routers often broadcast both.</p>
+
+  <p><strong>How WiFi works step by step:</strong></p>
+  <ol class="steps">
+    <li><div class="n">1</div><div class="text"><strong>Router broadcasts its SSID</strong>, the network name your phone shows in the WiFi list. This broadcast happens every 100 milliseconds. Anyone nearby can see it.</div></li>
+    <li><div class="n">2</div><div class="text"><strong>You select the network and enter the password.</strong> Your device and the router perform a 4-way handshake, a series of messages that prove you know the correct password without actually sending it in plain text.</div></li>
+    <li><div class="n">3</div><div class="text"><strong>The router assigns your device an IP address</strong> via DHCP (Dynamic Host Configuration Protocol). This is your address on the local network.</div></li>
+    <li><div class="n">4</div><div class="text"><strong>DNS resolves website names.</strong> When you open a browser and type a URL, a DNS request goes out to translate that name into an IP address.</div></li>
+    <li><div class="n">5</div><div class="text"><strong>Data flows as encrypted packets</strong> between your device and the router, then onwards to the internet. Encryption (WPA2 or WPA3) scrambles the data so only you and the router can read it.</div></li>
+  </ol>
+
+  <p><strong>WiFi Security Standards:</strong></p>
+  <ol class="pts">
+    <li><strong>WEP</strong>, the original standard from 1997. Completely broken. A hacker can crack WEP encryption in under 2 minutes. Never use a WEP network.</li>
+    <li><strong>WPA</strong>, an improvement over WEP introduced in 2003. Also now considered weak and vulnerable. Avoid.</li>
+    <li><strong>WPA2</strong>, the current standard used by almost all modern routers. Uses AES encryption which is strong, but the 4-way handshake can be captured and attacked offline if the password is weak.</li>
+    <li><strong>WPA3</strong>, the newest and strongest standard. Prevents offline attacks even if the handshake is captured. Enable WPA3 if your router supports it.</li>
+  </ol>
+
+  <div class="warn">Your phone broadcasts the names of all WiFi networks it has previously connected to, even when you are not actively on WiFi. Anyone with the right tools can see this list and use it to create a fake network your phone will auto-connect to.</div>
+</div>
+
+<hr class="rule">
+
+<!-- 03 ROUTER -->
+<div class="section" id="s3">
+  <div class="section-num">03. Router</div>
+  <h2>What is a Router and How Does It Work?</h2>
+  <p>A router is the device that connects your home, office, or campus network to the internet. It acts as the central hub, every device that connects to your WiFi communicates through the router.</p>
+
+  <div class="sand-box">Think of the router as the reception desk of a large building. Every letter (packet of data) that arrives at the building goes through reception, which reads the address and delivers it to the correct room (device). Letters going out also pass through reception before leaving the building.</div>
+
+  <p><strong>What a router does:</strong></p>
+  <ol class="pts">
+    <li><strong>Assigns IP addresses</strong>, the router runs a DHCP server that gives each connected device a local IP address (like 192.168.1.2, 192.168.1.3, etc.).</li>
+    <li><strong>Routes traffic</strong>, when you request a website, the router receives your request, forwards it to the internet using your public IP address, receives the response, and delivers it back to your specific device.</li>
+    <li><strong>Acts as a firewall</strong>, by default, routers block all uninvited incoming connections. This means people on the internet cannot simply connect to your devices without your permission.</li>
+    <li><strong>Manages multiple devices</strong>, a single router can handle dozens of devices simultaneously, managing traffic between all of them and the internet.</li>
+  </ol>
+
+  <p>Your router has two IP addresses: a private IP (like 192.168.1.1) used inside your home network, and a public IP assigned by your internet provider that is visible to the rest of the internet.</p>
+
+  <div class="hl">Default router login: most home routers have a default admin username and password (often admin/admin or admin/password). If you never changed this, anyone on your network can log into your router and control it. Change the admin password immediately.</div>
+</div>
+
+<hr class="rule">
+
+<!-- 04 HOTSPOT -->
+<div class="section" id="s4">
+  <div class="section-num">04. Hotspot</div>
+  <h2>What is a Hotspot?</h2>
+  <p>A hotspot is a portable WiFi access point that shares an internet connection with nearby devices. Your phone can become a hotspot by sharing its mobile data, turning it into a mini router that other devices can connect to.</p>
+  <p>Public hotspots are found in cafes, hospitals, airports, shopping malls, and on campuses. They allow anyone nearby to connect to the internet for free or for a fee.</p>
+
+  <p><strong>The problem with public hotspots:</strong></p>
+  <ol class="pts">
+    <li>You do not know who set up the network or who is monitoring the traffic</li>
+    <li>All devices on the same hotspot can potentially see each other's traffic if it is unencrypted</li>
+    <li>Anyone can create a hotspot with any name, there is no verification that "Hospital_Guest_WiFi" belongs to the hospital</li>
+    <li>On unencrypted connections, websites you visit, forms you fill, and logins you attempt can be intercepted</li>
+  </ol>
+
+  <div class="warn">Never do banking, MoMo transfers, or enter sensitive passwords on a public hotspot without a VPN. You do not know who is watching.</div>
+</div>
+
+<hr class="rule">
+
+<!-- 05 CAPTIVE PORTAL -->
+<div class="section" id="s5">
+  <div class="section-num">05. Captive Portal</div>
+  <h2>What is a Captive Portal?</h2>
+  <div style="float:right;margin:0 0 16px 24px;text-align:center">
+    <img src="esp32.png" alt="ESP32 used in captive portal attack" style="width:160px;border-radius:8px;border:1px solid var(--border);background:#f0f4f8;padding:8px">
+    <div style="font-size:11px;color:var(--muted);margin-top:6px">ESP32. used in the demo</div>
+  </div>
+  <p>A captive portal is the web page that automatically opens when you connect to a public WiFi network. You see them every day, hotel WiFi asks you to enter your room number, airport WiFi asks you to accept terms before granting access.</p>
+  <p>This automatic pop-up behaviour is built into every phone's operating system. When your device joins a new WiFi network, it visits a test URL to check for internet access. If the response is not what it expects, it automatically opens the browser and displays whatever page the network is serving, the captive portal.</p>
+
+  <p><strong>How hackers weaponise captive portals:</strong> an attacker creates a fake WiFi hotspot with a convincing name. When you connect, instead of a simple terms-and-conditions page, they serve a perfect replica of an Instagram, Facebook, or X login page. You see what looks like your social media app asking you to log in. You enter your credentials. They go directly to the attacker.</p>
+
+  <div class="warn">A legitimate captive portal only asks you to accept terms or enter a room number. It will NEVER ask for your social media password, your MoMo PIN, or your Gmail credentials. If it does, disconnect immediately.</div>
+
+  <p>During this bootcamp, we demonstrated this attack live using an ESP32 microcontroller. A volunteer connected their phone to our fake WiFi, saw a convincing Instagram login page, entered credentials, and we displayed those credentials on the projector in real time.</p>
+</div>
+
+<hr class="rule">
+
+<!-- 06 PHISHING -->
+<div class="section" id="s6">
+  <div class="section-num">06. Phishing</div>
+  <h2>What is Phishing?</h2>
+  <p>Phishing is when an attacker impersonates a trusted organisation, a bank, a telecom company, or a government agency, to trick you into entering your personal information on a fake website. The link usually arrives through WhatsApp, SMS, Facebook, or email.</p>
+
+  <p><strong>Examples of real phishing messages targeting Ghanaians:</strong></p>
+  <ol class="pts">
+    <li>"Claim your MTN 20GB free data bundle, limited time offer. Tap here before midnight."</li>
+    <li>"The Government of Ghana is distributing free laptops to students. Apply before slots are full."</li>
+    <li>"Your ECG bill has been waived under the relief programme. Confirm your meter number to activate."</li>
+    <li>"Your NHIS card has expired. Renew for free before 31st December. Click here."</li>
+    <li>"Telecel is giving all customers a free 15GB anniversary bundle. Claim now."</li>
+  </ol>
+
+  <p>The fake pages look completely real, correct logos, official colours, government seals, and a reference number appears after you submit to make it feel genuine. The attacker collects your information silently in a Google Sheet and can be viewing it from another country.</p>
+
+  <p><strong>What phishing pages steal:</strong></p>
+  <ol class="pts">
+    <li>MTN page, phone number, Ghana Card number, and MoMo PIN</li>
+    <li>Government laptop page, student ID, Ghana Card, date of birth, institution</li>
+    <li>ECG page, meter number, account PIN, outstanding balance</li>
+    <li>NHIS page, member ID, Ghana Card, date of birth, 4-digit PIN</li>
+  </ol>
+
+  <div class="warn">With your Ghana Card number and date of birth, an attacker can register SIM cards, take out loans, and access government services in your name. A compromised MoMo PIN means immediate loss of all funds in your account.</div>
+
+  <p><strong>How to spot a phishing website:</strong></p>
+  <ol class="pts">
+    <li>Check the URL carefully. Real MTN is mtn.com.gh, not freemtn.site or mtn-ghana-promo.com</li>
+    <li>All official Ghana government sites end in .gov.gh only, not .com, .net, or .online</li>
+    <li>No telecom or government body asks for your PIN to claim a promo or waiver</li>
+    <li>Countdown timers and "limited slots" are manipulation tactics designed to prevent you thinking clearly</li>
+    <li>When in doubt, close the page. Open a new browser tab and type the official address yourself</li>
+  </ol>
+</div>
+
+<hr class="rule">
+
+<!-- 07 ESP32 -->
+<div class="section" id="s7">
+  <div class="section-num">07. ESP32</div>
+  <h2>What is the ESP32?</h2>
+  <p>The ESP32 is a small, inexpensive microcontroller, a tiny programmable computer, with built-in WiFi and Bluetooth. It is roughly the size of a matchbox and costs about GH₵60. Despite its size, it is extraordinarily capable.</p>
+
+  <p><strong>What the ESP32 can do:</strong></p>
+  <ol class="pts">
+    <li>Connect to existing WiFi networks and access the internet</li>
+    <li>Create its own WiFi access point with any name, no router needed</li>
+    <li>Run a full web server hosting multiple pages simultaneously</li>
+    <li>Run a DNS server to intercept and redirect network requests</li>
+    <li>Read sensors, control motors, and communicate with displays</li>
+    <li>Communicate over Bluetooth, I2C, SPI, UART, and other protocols</li>
+    <li>Make HTTP requests to external APIs and parse JSON responses</li>
+    <li>Run on a USB power bank, fully portable</li>
+  </ol>
+
+  <p><strong>Why ESP32 matters for cybersecurity education:</strong> the ESP32 is used in millions of commercial IoT devices, smart plugs, security cameras, thermostats, and medical equipment. Understanding what it can do helps you appreciate why IoT security matters. The same capabilities that make it useful make it a powerful tool in a security researcher's hands.</p>
+
+  <p><strong>How ESP32 WiFi works:</strong> the ESP32 contains its own WiFi radio and can operate in three modes simultaneously if needed. Station mode (STA) connects to an existing network. Access Point mode (AP) creates its own network. AP+STA mode does both at once. In our captive portal demo, it ran in AP mode, creating the fake hotspot, while its web server and DNS server handled all incoming connections from volunteers' phones.</p>
+
+  <div class="hl">The ESP32 can serve a convincing fake login page to anyone who connects to its hotspot, capture submitted credentials, and display them on an admin dashboard, all running on a chip that fits in your pocket and costs less than a meal.</div>
+</div>
+
+<hr class="rule">
+
+<!-- 08 PAYLOADS -->
+<div class="section" id="s8">
+  <div class="section-num">08. Payloads</div>
+  <h2>What is a Payload?</h2>
+  <p>In cybersecurity, a payload is malicious code embedded inside a file that appears to be something harmless, a movie, a PDF document, a game installer, or an app update. When the victim opens the file, the payload executes silently in the background and gives the attacker remote access to the device.</p>
+
+  <p><strong>How payload delivery works:</strong></p>
+  <ol class="steps">
+    <li><div class="n">1</div><div class="text">The attacker creates the payload using a tool like Metasploit's msfvenom. The payload is a small program configured to connect back to the attacker's machine when executed.</div></li>
+    <li><div class="n">2</div><div class="text">The payload is disguised as something appealing, a free movie download, a WhatsApp update, a tax form PDF, or a popular app. The filename and icon are changed to match.</div></li>
+    <li><div class="n">3</div><div class="text">The attacker hosts the file on a convincing fake website or sends it directly via WhatsApp, email, or a download link.</div></li>
+    <li><div class="n">4</div><div class="text">The victim clicks the link, downloads the file, and opens it. The payload runs silently. A connection is established back to the attacker.</div></li>
+    <li><div class="n">5</div><div class="text">The attacker now has a Meterpreter session, full remote access to the victim's device from anywhere in the world.</div></li>
+  </ol>
+
+  <p><strong>What an attacker can do with remote access (Meterpreter):</strong></p>
+  <ol class="pts">
+    <li>Take a screenshot of whatever is on the victim's screen right now</li>
+    <li>Browse and download any file on the victim's computer</li>
+    <li>Activate the webcam and take photos silently, no notification or light</li>
+    <li>Record audio through the microphone</li>
+    <li>Log every keystroke, capturing passwords as they are typed</li>
+    <li>Open a full command prompt and run any system command</li>
+    <li>Install additional software in the background</li>
+  </ol>
+
+  <p><strong>How the attacker reaches you from anywhere, ngrok:</strong> normally a hacker's laptop on a home network has no public IP address that the internet can reach. A free tool called ngrok creates a temporary public tunnel to the attacker's machine. The payload calls this ngrok address, ngrok forwards the connection to the attacker's laptop, and the session opens, regardless of where the victim is located.</p>
+
+  <div class="warn">During this bootcamp we demonstrated this live. A file was downloaded from a fake movie site (GhFlix), opened on a volunteer's laptop, and within seconds we had full remote access, screenshots, file browsing, and command execution, from Kali Linux on a separate machine.</div>
+
+  <p><strong>Protection:</strong> never open .exe, .apk, .zip, or .bat files received via WhatsApp, SMS, or a link you did not request. Only download software from official sources, the Google Play Store, App Store, or the official developer website. Keep Windows Defender active and updated.</p>
+</div>
+
+<hr class="rule">
+
+<!-- 09 STAY SAFE -->
+<div class="section" id="s9">
+  <div class="section-num">09. Stay Safe</div>
+  <h2>10 Ways to Protect Yourself Online</h2>
+  <p>These are the most impactful steps you can take today. You do not need to be a cybersecurity expert to follow them.</p>
+
+  <div class="safety-grid">
+    <div class="safety-item">
+      <div class="si-icon g"><i class="fa-solid fa-key"></i></div>
+      <div>
+        <h4>1. Enable 2FA on all critical accounts</h4>
+        <p>Two-factor authentication means a hacker who gets your password still cannot log in. Enable it on Gmail, MoMo, and your bank app today. It takes 2 minutes.</p>
+      </div>
+    </div>
+    <div class="safety-item">
+      <div class="si-icon b"><i class="fa-solid fa-shield-halved"></i></div>
+      <div>
+        <h4>2. Use a VPN on public WiFi</h4>
+        <p>A VPN encrypts all your traffic so no one on the same network can read it. ProtonVPN is free with no data limit. Turn it on whenever you join a public network.</p>
+      </div>
+    </div>
+    <div class="safety-item">
+      <div class="si-icon r"><i class="fa-solid fa-link-slash"></i></div>
+      <div>
+        <h4>3. Never click promo links in WhatsApp or SMS</h4>
+        <p>Free data, free laptops, and bill waivers are never distributed through WhatsApp links. If it sounds too good to be true, it is a scam. Go to the official website directly.</p>
+      </div>
+    </div>
+    <div class="safety-item">
+      <div class="si-icon r"><i class="fa-solid fa-lock"></i></div>
+      <div>
+        <h4>4. Never enter your PIN on a website</h4>
+        <p>MTN, ECG, NHIS, and every government agency will never ask for your MoMo PIN or account PIN to claim a benefit or promo. This is always a scam without exception.</p>
+      </div>
+    </div>
+    <div class="safety-item">
+      <div class="si-icon g"><i class="fa-solid fa-magnifying-glass"></i></div>
+      <div>
+        <h4>5. Check the URL before entering information</h4>
+        <p>Real MTN is mtn.com.gh. Government sites end in .gov.gh. Extra words, hyphens, or different domains mean it is fake. Close the page and type the real address yourself.</p>
+      </div>
+    </div>
+    <div class="safety-item">
+      <div class="si-icon r"><i class="fa-solid fa-file-circle-exclamation"></i></div>
+      <div>
+        <h4>6. Never open files sent via WhatsApp</h4>
+        <p>PDFs, APKs, and EXE files sent through WhatsApp or email can contain malware. Only download apps from the Google Play Store or Apple App Store.</p>
+      </div>
+    </div>
+    <div class="safety-item">
+      <div class="si-icon b"><i class="fa-solid fa-rotate"></i></div>
+      <div>
+        <h4>7. Keep your phone and laptop updated</h4>
+        <p>Software updates contain security patches that fix known vulnerabilities. Install updates promptly on Android, iOS, and Windows. Delaying updates leaves known holes open.</p>
+      </div>
+    </div>
+    <div class="safety-item">
+      <div class="si-icon g"><i class="fa-solid fa-database"></i></div>
+      <div>
+        <h4>8. Use different passwords for every account</h4>
+        <p>If one site is breached, attackers try your password on every other site. Use Bitwarden (free) to generate and store strong unique passwords so you never reuse them.</p>
+      </div>
+    </div>
+    <div class="safety-item">
+      <div class="si-icon b"><i class="fa-solid fa-wifi"></i></div>
+      <div>
+        <h4>9. Disable auto-join for unknown WiFi networks</h4>
+        <p>On iPhone: Settings &gt; WiFi &gt; tap network &gt; disable Auto-Join. On Android: Settings &gt; WiFi &gt; disable auto-connect. This prevents your phone from silently joining fake networks.</p>
+      </div>
+    </div>
+    <div class="safety-item">
+      <div class="si-icon g"><i class="fa-solid fa-hospital"></i></div>
+      <div>
+        <h4>10. Protect patient data at work</h4>
+        <p>Lock your workstation when you step away. Never share login credentials with colleagues. Never send patient information over personal WhatsApp or email. Report suspicious messages to IT.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hl">The most important single action you can take after this session: enable two-factor authentication on your Gmail account. Every other account that uses that email for password recovery is also protected the moment you do this.</div>
+</div>
+
+<div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:24px 20px;text-align:center;margin-top:8px">
+  <div style="font-size:14px;font-weight:600;color:var(--navy);margin-bottom:6px">Download the full slide deck</div>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:18px">All topics on this page as a PowerPoint presentation you can keep and share</div>
+  <a class="dl-strip-btn" href="CyberSec_Clean_Notes.pptx" download style="display:inline-flex"><i class="fa-solid fa-download"></i> Download Slides</a>
+</div>
+
+</div><!-- end content -->
+
+<footer>
+  <div class="f-brand">FERN Skill Acquisition Hub</div>
+  <p>UCC Medilab Campus ,  June 2026 ,  Phil Gyamerah</p>
+  <div class="f-links">
+    <a href="index.html">Home</a>
+    <a href="electronics.html">Electronics</a>
+  </div>
+</footer>
+
+</body>
+</html>
